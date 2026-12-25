@@ -1,0 +1,27 @@
+[
+ {
+  "nom": "Fréquences moyennes",
+  "perte": 1.0692351766104289,
+  "exactitude": 0.4400871459694989
+ },
+ {
+  "nom": "Elo seul",
+  "perte": 1.0007256613624105,
+  "exactitude": 0.5163398692810458
+ },
+ {
+  "nom": "Poisson seul",
+  "perte": 1.006047657055964,
+  "exactitude": 0.5185185185185185
+ },
+ {
+  "nom": "Poisson + Elo",
+  "perte": 1.002320800582515,
+  "exactitude": 0.5206971677559913
+ },
+ {
+  "nom": "Poisson + Elo + Dixon-Coles",
+  "perte": 1.003032388627219,
+  "exactitude": 0.5206971677559913
+ }
+]

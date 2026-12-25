@@ -1,0 +1,325 @@
+﻿equipe;rang;probabilite
+Angers;1;0,0
+Angers;2;0,0
+Angers;3;0,0
+Angers;4;0,0
+Angers;5;0,0
+Angers;6;0,0
+Angers;7;0,0
+Angers;8;0,0
+Angers;9;5e-05
+Angers;10;0,00035
+Angers;11;0,0008
+Angers;12;0,0022
+Angers;13;0,00905
+Angers;14;0,02395
+Angers;15;0,0629
+Angers;16;0,1467
+Angers;17;0,3331
+Angers;18;0,4209
+Auxerre;1;0,0
+Auxerre;2;0,0
+Auxerre;3;0,0
+Auxerre;4;0,0
+Auxerre;5;0,00015
+Auxerre;6;0,0004
+Auxerre;7;0,00075
+Auxerre;8;0,0017
+Auxerre;9;0,00485
+Auxerre;10;0,00875
+Auxerre;11;0,01795
+Auxerre;12;0,0405
+Auxerre;13;0,08935
+Auxerre;14;0,16705
+Auxerre;15;0,2445
+Auxerre;16;0,24355
+Auxerre;17;0,1267
+Auxerre;18;0,0538
+Brest;1;0,0
+Brest;2;0,00875
+Brest;3;0,0186
+Brest;4;0,0321
+Brest;5;0,0444
+Brest;6;0,05495
+Brest;7;0,0736
+Brest;8;0,0954
+Brest;9;0,10935
+Brest;10;0,1358
+Brest;11;0,14135
+Brest;12;0,13195
+Brest;13;0,0876
+Brest;14;0,0436
+Brest;15;0,018
+Brest;16;0,00385
+Brest;17;0,0006
+Brest;18;0,0001
+Le Havre;1;0,0
+Le Havre;2;0,0
+Le Havre;3;0,0
+Le Havre;4;0,0
+Le Havre;5;0,0
+Le Havre;6;0,0
+Le Havre;7;0,0
+Le Havre;8;5e-05
+Le Havre;9;0,0002
+Le Havre;10;0,0002
+Le Havre;11;0,0009
+Le Havre;12;0,0028
+Le Havre;13;0,00825
+Le Havre;14;0,0264
+Le Havre;15;0,0634
+Le Havre;16;0,1419
+Le Havre;17;0,31485
+Le Havre;18;0,44105
+Le Mans;1;0,0
+Le Mans;2;0,00015
+Le Mans;3;0,0003
+Le Mans;4;0,00055
+Le Mans;5;0,0017
+Le Mans;6;0,00235
+Le Mans;7;0,00565
+Le Mans;8;0,00905
+Le Mans;9;0,01905
+Le Mans;10;0,0314
+Le Mans;11;0,056
+Le Mans;12;0,10555
+Le Mans;13;0,17875
+Le Mans;14;0,23345
+Le Mans;15;0,185
+Le Mans;16;0,11175
+Le Mans;17;0,04435
+Le Mans;18;0,01495
+Lens;1;0,00015
+Lens;2;0,05205
+Lens;3;0,084
+Lens;4;0,10315
+Lens;5;0,11055
+Lens;6;0,1174
+Lens;7;0,11635
+Lens;8;0,1057
+Lens;9;0,099
+Lens;10;0,08295
+Lens;11;0,0602
+Lens;12;0,0379
+Lens;13;0,0206
+Lens;14;0,00745
+Lens;15;0,00205
+Lens;16;0,00035
+Lens;17;0,00015
+Lens;18;0,0
+Lille;1;0,0001
+Lille;2;0,05785
+Lille;3;0,0886
+Lille;4;0,10545
+Lille;5;0,1095
+Lille;6;0,11745
+Lille;7;0,11755
+Lille;8;0,106
+Lille;9;0,09495
+Lille;10;0,0781
+Lille;11;0,05935
+Lille;12;0,03765
+Lille;13;0,01815
+Lille;14;0,00745
+Lille;15;0,00135
+Lille;16;0,0005
+Lille;17;0,0
+Lille;18;0,0
+Lorient;1;5e-05
+Lorient;2;0,0224
+Lorient;3;0,0409
+Lorient;4;0,05615
+Lorient;5;0,07515
+Lorient;6;0,0879
+Lorient;7;0,1015
+Lorient;8;0,1118
+Lorient;9;0,12165
+Lorient;10;0,1189
+Lorient;11;0,10775
+Lorient;12;0,0815
+Lorient;13;0,04515
+Lorient;14;0,0207
+Lorient;15;0,00655
+Lorient;16;0,0016
+Lorient;17;0,00035
+Lorient;18;0,0
+Lyon;1;0,00035
+Lyon;2;0,1118
+Lyon;3;0,14545
+Lyon;4;0,14015
+Lyon;5;0,12975
+Lyon;6;0,1161
+Lyon;7;0,09525
+Lyon;8;0,08735
+Lyon;9;0,0645
+Lyon;10;0,0479
+Lyon;11;0,03085
+Lyon;12;0,0185
+Lyon;13;0,00865
+Lyon;14;0,00255
+Lyon;15;0,0008
+Lyon;16;5e-05
+Lyon;17;0,0
+Lyon;18;0,0
+Marseille;1;0,00535
+Marseille;2;0,44515
+Marseille;3;0,19945
+Marseille;4;0,1209
+Marseille;5;0,07915
+Marseille;6;0,05575
+Marseille;7;0,0355
+Marseille;8;0,02675
+Marseille;9;0,01515
+Marseille;10;0,0089
+Marseille;11;0,00485
+Marseille;12;0,00255
+Marseille;13;0,0005
+Marseille;14;5e-05
+Marseille;15;0,0
+Marseille;16;0,0
+Marseille;17;0,0
+Marseille;18;0,0
+Monaco;1;0,00025
+Monaco;2;0,11215
+Monaco;3;0,1498
+Monaco;4;0,14395
+Monaco;5;0,12945
+Monaco;6;0,1167
+Monaco;7;0,09695
+Monaco;8;0,0792
+Monaco;9;0,064
+Monaco;10;0,0472
+Monaco;11;0,03125
+Monaco;12;0,01935
+Monaco;13;0,0064
+Monaco;14;0,00305
+Monaco;15;0,0002
+Monaco;16;0,0001
+Monaco;17;0,0
+Monaco;18;0,0
+Nice;1;0,0
+Nice;2;0,00655
+Nice;3;0,01315
+Nice;4;0,0239
+Nice;5;0,0366
+Nice;6;0,04935
+Nice;7;0,0679
+Nice;8;0,08695
+Nice;9;0,11135
+Nice;10;0,1257
+Nice;11;0,1474
+Nice;12;0,1443
+Nice;13;0,1035
+Nice;14;0,0533
+Nice;15;0,0211
+Nice;16;0,0072
+Nice;17;0,00155
+Nice;18;0,0002
+Paris FC;1;0,0005
+Paris FC;2;0,0935
+Paris FC;3;0,13255
+Paris FC;4;0,12675
+Paris FC;5;0,1312
+Paris FC;6;0,11595
+Paris FC;7;0,1076
+Paris FC;8;0,0907
+Paris FC;9;0,07275
+Paris FC;10;0,0559
+Paris FC;11;0,0378
+Paris FC;12;0,021
+Paris FC;13;0,0096
+Paris FC;14;0,00335
+Paris FC;15;0,00075
+Paris FC;16;0,0001
+Paris FC;17;0,0
+Paris FC;18;0,0
+Paris SG;1;0,99285
+Paris SG;2;0,00685
+Paris SG;3;0,00025
+Paris SG;4;5e-05
+Paris SG;5;0,0
+Paris SG;6;0,0
+Paris SG;7;0,0
+Paris SG;8;0,0
+Paris SG;9;0,0
+Paris SG;10;0,0
+Paris SG;11;0,0
+Paris SG;12;0,0
+Paris SG;13;0,0
+Paris SG;14;0,0
+Paris SG;15;0,0
+Paris SG;16;0,0
+Paris SG;17;0,0
+Paris SG;18;0,0
+Rennes;1;0,0004
+Rennes;2;0,07875
+Rennes;3;0,11355
+Rennes;4;0,12205
+Rennes;5;0,116
+Rennes;6;0,1171
+Rennes;7;0,11085
+Rennes;8;0,0929
+Rennes;9;0,08475
+Rennes;10;0,0658
+Rennes;11;0,04785
+Rennes;12;0,0305
+Rennes;13;0,01375
+Rennes;14;0,0042
+Rennes;15;0,0012
+Rennes;16;0,0002
+Rennes;17;0,00015
+Rennes;18;0,0
+Strasbourg;1;0,0
+Strasbourg;2;0,00035
+Strasbourg;3;0,0009
+Strasbourg;4;0,0024
+Strasbourg;5;0,00465
+Strasbourg;6;0,00745
+Strasbourg;7;0,01225
+Strasbourg;8;0,02295
+Strasbourg;9;0,0329
+Strasbourg;10;0,05445
+Strasbourg;11;0,09055
+Strasbourg;12;0,1354
+Strasbourg;13;0,2111
+Strasbourg;14;0,1932
+Strasbourg;15;0,13205
+Strasbourg;16;0,0686
+Strasbourg;17;0,0251
+Strasbourg;18;0,0057
+Toulouse;1;0,0
+Toulouse;2;0,0037
+Toulouse;3;0,0125
+Toulouse;4;0,02245
+Toulouse;5;0,03155
+Toulouse;6;0,04085
+Toulouse;7;0,05775
+Toulouse;8;0,0822
+Toulouse;9;0,1022
+Toulouse;10;0,13135
+Toulouse;11;0,14855
+Toulouse;12;0,1539
+Toulouse;13;0,1131
+Toulouse;14;0,062
+Toulouse;15;0,0273
+Toulouse;16;0,00885
+Toulouse;17;0,0016
+Toulouse;18;0,00015
+Troyes;1;0,0
+Troyes;2;0,0
+Troyes;3;0,0
+Troyes;4;0,0
+Troyes;5;0,0002
+Troyes;6;0,0003
+Troyes;7;0,00055
+Troyes;8;0,0013
+Troyes;9;0,0033
+Troyes;10;0,00635
+Troyes;11;0,0166
+Troyes;12;0,03445
+Troyes;13;0,0765
+Troyes;14;0,14825
+Troyes;15;0,23285
+Troyes;16;0,2647
+Troyes;17;0,1515
+Troyes;18;0,06315

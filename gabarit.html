@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ligue 1 2026-27 : où finira chaque club ?</title>
+<meta name="description" content="20 000 fins de saison simulées pour estimer les chances de titre, de top 4 et de relégation de chaque club de Ligue 1.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--page:#f6f7f5;--carte:#fff;--leve:#eceeea;--encre:#161a17;--encre2:#4c554e;--doux:#68716a;--trait:rgba(22,26,23,.1);--axe:rgba(22,26,23,.32);
+--vert:#0f8a56;--bleu:#3d63c9;--nul:#d3d8d3;--gris:#b9c0ba;--rampe:15,138,86;--sur:#fff;
+--herbe1:#1d5a3b;--herbe2:#215f40;--craie:rgba(255,255,255,.62);
+--titre:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--texte:Barlow,"Segoe UI",system-ui,sans-serif;--courbe:cubic-bezier(.22,1,.36,1)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#101211;--carte:#161917;--leve:#212522;--encre:#eceeec;--encre2:#a7aea8;--doux:#8b938c;--trait:rgba(236,238,236,.1);--axe:rgba(236,238,236,.32);
+--vert:#2fa873;--bleu:#7a93ee;--nul:#3d443f;--gris:#565e58;--rampe:47,168,115;--sur:#0c100e;--herbe1:#174a31;--herbe2:#1a4f35}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--page);color:var(--encre);font:400 16px/24px var(--texte)}
+main,.nav>div{max-width:1200px;margin:auto;padding-inline:24px}
+.nav{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--trait)}
+.nav>div{display:flex;align-items:center;gap:24px;height:56px}
+.nav b{font:600 20px/1 var(--titre);margin-right:auto;white-space:nowrap}
+.nav a{color:var(--encre2);text-decoration:none;font-size:15px}
+.nav a:hover{color:var(--encre)}
+h1{font:600 clamp(40px,6.4vw,72px)/1 var(--titre);letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font:600 32px/36px var(--titre);margin:0 0 8px}
+h3{font:600 20px/24px var(--titre);margin:0 0 4px}
+p{margin:0 0 16px;max-width:68ch}
+.doux{color:var(--doux);font-size:14px;line-height:20px}
+section{margin-top:80px}
+.accueil{display:grid;grid-template-columns:3fr 2fr;gap:16px 48px;align-items:end;padding:48px 0 24px}
+.accueil p{margin:0;color:var(--encre2)}
+
+/* Le terrain */
+.terrain{background:var(--herbe1);border-radius:16px;overflow:hidden}
+.terrain svg{display:block;width:100%;height:auto}
+.terrain text{font-family:var(--titre)}
+.pion{cursor:pointer;transition:transform .5s var(--courbe)}
+.pion:focus{outline:none}
+.pion:hover .halo,.pion:focus-visible .halo,.pion.choisi .halo{opacity:1}
+.halo{opacity:0;transition:opacity .15s}
+.constats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px}
+.constats div{padding:0 24px;border-left:1px solid var(--trait)}
+.constats div:first-child{padding-left:0;border:0}
+.constats b{display:block;font:600 40px/44px var(--titre)}
+
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--encre);outline-offset:2px}
+.btn{border:1px solid var(--axe);background:var(--carte);border-radius:8px;height:36px;padding:0 16px;cursor:pointer;transition:background-color .15s}
+.btn:hover{background:var(--leve)}
+.btn[hidden]{display:none}
+.carte{background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:24px;min-width:0}
+
+/* Et si */
+.etsi{display:grid;grid-template-columns:3fr 2fr;gap:24px;align-items:start}
+.match{display:grid;grid-template-columns:104px 1fr 104px;gap:12px;align-items:center;min-height:44px}
+.match>span{font-weight:500}.match>span:first-child{text-align:right}
+.barre{display:flex;gap:2px}
+.barre button{border:0;height:32px;min-width:28px;padding:0 8px;border-radius:4px;font-weight:600;font-size:14px;text-align:left;cursor:pointer;color:var(--sur);transition:opacity .15s;white-space:nowrap;overflow:hidden}
+.d{background:var(--vert)}.n{background:var(--nul)}.e{background:var(--bleu)}
+.barre .n{color:var(--encre)}
+.barre [aria-pressed=true]{box-shadow:0 0 0 2px var(--carte),0 0 0 4px var(--encre)}
+.barre.fixe [aria-pressed=false]{opacity:.32}
+.legende{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:12px;font-size:14px;color:var(--encre2)}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.effet{list-style:none;margin:12px 0 16px;padding:0}
+.effet li{display:grid;grid-template-columns:1fr auto auto;gap:12px;padding:8px 0;border-top:1px solid var(--trait);font-variant-numeric:tabular-nums}
+.effet b{font-weight:600;min-width:64px;text-align:right}
+
+/* Tableaux */
+.defile{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th{font-weight:500;font-size:13px;color:var(--doux);text-align:right;padding:8px;white-space:nowrap}
+td{height:36px;padding:0 8px;text-align:right;border-top:1px solid var(--trait);white-space:nowrap}
+.g{text-align:left}
+#classement{min-width:1000px}
+#classement .g{position:sticky;left:0;background:var(--carte);z-index:1}
+#classement .nom{border:0;background:none;padding:0;font-weight:600;cursor:pointer;height:32px}
+#classement .nom:hover{text-decoration:underline;text-underline-offset:3px}
+#classement .rang{display:inline-block;width:28px;color:var(--doux)}
+#classement .r{padding:1px;width:26px;min-width:26px;text-align:center}
+#classement .r span{display:block;height:32px;border-radius:4px}
+#classement .sep{border-left:2px solid var(--axe)}
+.forme{display:inline-flex;gap:3px;vertical-align:middle}
+.forme i{width:18px;height:18px;border-radius:4px;font:600 12px/18px var(--texte);text-align:center;background:var(--leve);color:var(--encre2)}
+.forme .V{background:var(--vert);color:var(--sur)}
+
+/* Club et duel */
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.choix button{border:1px solid var(--trait);background:var(--carte);border-radius:8px;height:36px;padding:0 12px 0 8px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:500;font-size:14px}
+.choix button:hover{background:var(--leve)}
+.choix [aria-pressed=true]{background:var(--encre);color:var(--page);border-color:var(--encre)}
+.maillot{width:16px;height:16px;border-radius:50%;flex:none;border:3px solid;display:inline-block}
+.deux{display:grid;grid-template-columns:3fr 2fr;gap:24px}.moitie{grid-template-columns:1fr 1fr}
+.faits{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;margin:0 0 24px}
+.faits dt{font-size:14px;color:var(--doux)}.faits dd{margin:0;font:600 28px/32px var(--titre)}
+.duel-choix{display:flex;gap:12px;align-items:end;margin-bottom:24px}
+.duel-choix label{flex:1;min-width:0;font-size:14px;color:var(--doux)}
+select{width:100%;height:44px;border:1px solid var(--axe);border-radius:8px;background:var(--carte);padding:0 12px;color:var(--encre);font-size:16px;font-weight:500;margin-top:4px}
+.score{font:600 72px/72px var(--titre)}
+.grille-score td{border:0;padding:1px;text-align:center;height:40px}
+.grille-score span{display:grid;place-items:center;height:40px;border-radius:4px;font-size:13px}
+.grille-score th{text-align:center}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--doux);font:400 13px var(--texte);font-variant-numeric:tabular-nums}
+svg .fort{fill:var(--encre);font-weight:600}
+.onglets{display:inline-flex;gap:4px;background:var(--leve);border-radius:10px;padding:4px;margin-bottom:16px}
+.onglets button{border:0;background:none;border-radius:6px;height:32px;padding:0 12px;cursor:pointer;color:var(--encre2);font-weight:500;font-size:14px}
+.onglets [aria-pressed=true]{background:var(--carte);color:var(--encre)}
+#bulle{position:fixed;pointer-events:none;background:var(--encre);color:var(--page);padding:8px 12px;border-radius:8px;font-size:14px;line-height:20px;opacity:0;z-index:9;max-width:260px}
+details{margin-top:16px}summary{cursor:pointer;color:var(--encre2)}
+main a{color:inherit;text-underline-offset:3px}
+footer{margin:80px 0 48px;padding-top:24px;border-top:1px solid var(--trait)}
+@media(max-width:860px){.accueil,.etsi,.deux,.moitie{grid-template-columns:minmax(0,1fr)}.nav a{display:none}main,.nav>div{padding-inline:16px}section{margin-top:64px}.carte{padding:16px}.accueil{padding-top:32px}}
+@media(max-width:600px){.constats{grid-template-columns:1fr;gap:16px}.constats div{padding:0;border:0}.match{grid-template-columns:76px 1fr 76px;gap:8px;font-size:14px}.barre button{padding:0 4px;font-size:12px;min-width:24px}.terrain{overflow-x:auto}.terrain svg{width:760px}.score{font-size:56px;line-height:56px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections"><div><b>Ligue 1 2026-27</b><a href="#etsi">Et si ?</a><a href="#table">Classement</a><a href="#club">Clubs</a><a href="#duel">Duel</a><a href="#modele">Modèle</a></div></nav>
+<main>
+<header>
+<div class="accueil"><h1>Où finira chaque club de Ligue 1 ?</h1><p id="intro"></p></div>
+<div class="terrain" id="terrain"></div>
+<p class="doux" style="margin-top:12px">Chaque pion est placé selon son nombre de points prévu en mai. La hauteur sert seulement à éviter que les pions se chevauchent. Clique sur un club pour ouvrir sa fiche.</p>
+<div class="constats" id="constats"></div>
+</header>
+
+<section id="etsi">
+<h2 id="titreJournee"></h2>
+<p>Impose un ou plusieurs résultats. La fin de saison est rejouée dans ton navigateur et les pions se déplacent.</p>
+<div class="etsi">
+<div class="carte"><div class="legende"><span><i class="d"></i>Victoire à domicile</span><span><i class="n"></i>Nul</span><span><i class="e"></i>Victoire à l'extérieur</span></div><div id="matchs"></div></div>
+<div class="carte" aria-live="polite"><h3 id="effetTitre"></h3><p class="doux" id="effetTexte" style="margin:0"></p><ul class="effet" id="effet"></ul><button class="btn" id="raz" hidden>Tout effacer</button></div>
+</div>
+</section>
+
+<section id="table">
+<h2>Classement final simulé</h2>
+<p>Plus une case est verte, plus la place est probable. Les traits séparent le top 4, le barrage (16e) et la relégation directe (17e et 18e).</p>
+<div class="carte defile" style="padding:8px 16px 16px"><table id="classement"></table></div>
+</section>
+
+<section id="club">
+<h2>Un club à la loupe</h2>
+<div class="choix" id="choixClub" role="group" aria-label="Choisir un club"></div>
+<div class="deux">
+<div class="carte"><h3 id="titreFan"></h3><p class="doux">Points après chaque journée. La zone claire contient 80 % des simulations.</p><div id="fan"></div></div>
+<div class="carte"><h3 id="titreFiche"></h3><p class="doux" id="sousFiche"></p><dl class="faits" id="faits"></dl><h3>Prochains matchs</h3><table id="prochains"></table></div>
+</div>
+<div class="carte" style="margin-top:24px"><h3 id="titreEvo"></h3><p class="doux">Le modèle rejoué après chaque journée, avec les seuls résultats connus ce jour-là. En gris, les autres clubs.</p>
+<div class="onglets" id="onglets" role="group" aria-label="Choisir l'objectif"><button data-m="0">Titre</button><button data-m="1">Top 4</button><button data-m="2">Relégation</button></div><div id="evo"></div></div>
+</section>
+
+<section id="duel">
+<h2>Duel</h2>
+<p>Choisis une affiche, même déjà jouée. Le modèle calcule la probabilité de chaque score.</p>
+<div class="duel-choix"><label>Domicile<select id="duelD"></select></label><button class="btn" id="inverser" style="height:44px">Inverser</button><label>Extérieur<select id="duelE"></select></label></div>
+<div class="deux moitie"><div class="carte" id="duelTexte"></div><div class="carte"><h3>Probabilité de chaque score</h3><div class="defile"><table class="grille-score" id="duelGrille"></table></div></div></div>
+</section>
+
+<section id="modele">
+<h2>Est-ce que le modèle est fiable ?</h2>
+<p id="fiabilite"></p>
+<div class="deux moitie">
+<div class="carte"><h3>Ce qu'il annonce et ce qui arrive</h3><p class="doux">Un point par tranche de probabilité. Sur la diagonale, le modèle est bien calibré.</p><div id="calibration"></div></div>
+<div class="carte"><h3>Comparé à d'autres méthodes</h3><p class="doux" id="texteComp"></p><table id="comparaison"></table>
+<h3 style="margin-top:24px">Ce qu'il aurait dit après 14 journées</h3><p class="doux" style="margin:0">Probabilité donnée à ce qui s'est vraiment passé.</p><table id="retro"></table></div>
+</div>
+</section>
+
+<section>
+<h2>L'avantage du terrain a disparu la saison du huis clos</h2>
+<p id="texteDomicile"></p>
+<div class="carte"><div class="defile" id="domicile"></div>
+<details><summary>Voir les chiffres</summary><div class="defile"><table id="tableDomicile"></table></div></details></div>
+</section>
+
+<section>
+<h2>Méthode et limites</h2>
+<p>Le modèle est une régression de Poisson sur les buts. Chaque club a une attaque et une défense, où les matchs récents comptent plus : un match perd la moitié de son poids tous les <span id="demivie"></span> jours. S'y ajoutent l'avantage du terrain et le niveau Elo, qui résume les résultats du club depuis 2014. Les matchs restants sont ensuite tirés au sort <span id="nsim"></span> fois.</p>
+<p>Le modèle ne connaît que les scores. Il ignore les blessures, les transferts, les changements d'entraîneur et la fatigue des coupes. Il suppose que le niveau des clubs reste fixe jusqu'en mai, donc les probabilités très hautes ou très basses sont sans doute un peu trop tranchées. Le départage à égalité est simplifié, sans les confrontations directes.</p>
+</section>
+<footer class="doux">Données : <a href="https://github.com/openfootball/football.json">openfootball</a> (domaine public) et <a href="https://fr.wikipedia.org/wiki/Championnat_de_France_de_football_2026-2027">Wikipédia</a> (CC BY-SA 4.0) pour la saison en cours. Projet étudiant d'Adam Morin, BUT Sciences des Données. Sans lien avec la LFP ni les clubs.</footer>
+</main>
+<div id="bulle" aria-hidden="true"></div>
+<script>
+const D = /*DONNEES*/null;
+const $ = id => document.getElementById(id);
+const nb = (x, d = 0) => x.toLocaleString("fr-FR", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = p => p <= 0 ? "0 %" : p < .01 ? "< 1 %" : p > .99 && p < 1 ? "> 99 %" : nb(p * 100) + " %";
+const saison = s => s + "-" + String((s + 1) % 100).padStart(2, "0");
+const jour = (d, o = {day: "numeric", month: "long", year: "numeric"}) => new Date(d + "T12:00").toLocaleDateString("fr-FR", o);
+const rangFr = r => r + (r === 1 ? "er" : "e");
+const N_NAV = 10000, T = D.equipes.length;
+const IDX = Object.fromEntries(D.equipes.map((e, i) => [e.equipe, i]));
+// [code, fond, bord, texte] : couleurs approchées des maillots, sans logo.
+const CLUBS = {"Paris SG": ["PSG", "#0b2a5b", "#d8243c", "#fff"], "Marseille": ["OM", "#fff", "#2fa8df", "#12405a"], "Paris FC": ["PFC", "#1c2a52", "#6db3e8", "#fff"], "Lyon": ["OL", "#fff", "#1b3f94", "#1b3f94"], "Monaco": ["ASM", "#d8202f", "#fff", "#fff"], "Rennes": ["REN", "#16181a", "#d8202f", "#fff"], "Lille": ["LIL", "#c8202f", "#1d2b52", "#fff"], "Lorient": ["FCL", "#f07a1c", "#16181a", "#16181a"], "Brest": ["SB", "#fff", "#d8202f", "#a81524"], "Lens": ["RCL", "#f5c917", "#c8202f", "#4a1015"], "Nice": ["NIC", "#16181a", "#c8202f", "#fff"], "Toulouse": ["TFC", "#5a3d99", "#fff", "#fff"], "Le Mans": ["MAN", "#c8202f", "#f5c917", "#fff"], "Troyes": ["TRO", "#1c5fb0", "#fff", "#fff"], "Strasbourg": ["RCS", "#1f8fd6", "#fff", "#fff"], "Auxerre": ["AJA", "#fff", "#2a62b5", "#1d4788"], "Angers": ["SCO", "#fff", "#16181a", "#16181a"], "Le Havre": ["HAC", "#8fc4ea", "#14284f", "#14284f"]};
+const couleur = e => CLUBS[e] || [e.slice(0, 3).toUpperCase(), "#fff", "#555", "#222"];
+const maillot = e => `<span class="maillot" style="background:${couleur(e)[1]};border-color:${couleur(e)[2]}"></span>`;
+
+document.addEventListener("pointermove", e => {
+  const c = e.target.closest?.("[data-info]"), b = $("bulle");
+  if (!c) { b.style.opacity = 0; return; }
+  b.textContent = c.dataset.info; b.style.opacity = 1;
+  b.style.left = Math.min(e.clientX + 16, innerWidth - b.offsetWidth - 8) + "px";
+  b.style.top = Math.max(8, e.clientY - b.offsetHeight - 12) + "px";
+});
+
+// ---- Simulation dans le navigateur (même règle que modele.py) ----
+const choix = {};
+function poisson(l) { let k = 0, p = Math.random(); const s = Math.exp(-l); while (p > s) { k++; p *= Math.random(); } return k; }
+function simuler(n = N_NAV) {
+  const eq = D.equipes;
+  const reste = D.reste.map((m, j) => [IDX[m.domicile], IDX[m.exterieur], m.buts_dom_attendus, m.buts_ext_attendus, choix[j]]);
+  const rangs = eq.map(() => new Float64Array(T)), pts = eq.map(() => new Float64Array(n));
+  for (let s = 0; s < n; s++) {
+    const p = eq.map(e => e.points), d = eq.map(e => e.diff), b = eq.map(e => e.bp);
+    for (const [h, a, lh, la, c] of reste) {
+      let x, y;
+      do { x = poisson(lh); y = poisson(la); } while (c !== undefined && c !== (x > y ? 0 : x === y ? 1 : 2));
+      p[h] += x > y ? 3 : x === y ? 1 : 0; p[a] += y > x ? 3 : x === y ? 1 : 0;
+      d[h] += x - y; d[a] += y - x; b[h] += x; b[a] += y;
+    }
+    const cle = p.map((v, i) => v * 1e6 + d[i] * 1e3 + b[i] + Math.random() * .5);
+    cle.map((_, i) => i).sort((i, j) => cle[j] - cle[i]).forEach((i, r) => rangs[i][r]++);
+    p.forEach((v, i) => pts[i][s] = v);
+  }
+  const somme = l => l.reduce((x, y) => x + y, 0);
+  return eq.map((e, i) => {
+    const r = Array.from(rangs[i], v => v / n), q = pts[i].sort();
+    return {...e, rangs: r, points_prevus: somme(q) / n, points_bas: q[Math.floor(n * .1)], points_haut: q[Math.floor(n * .9)],
+      titre: r[0], top4: somme(r.slice(0, 4)), barrage: r[15], relegation: r[16] + r[17]};
+  });
+}
+
+// ---- Le terrain ----
+const TL = 1152, TH = 560, M = 28, PMIN = 20, PMAX = 85;
+const xPts = p => M + 34 + (Math.max(PMIN, Math.min(PMAX, p)) - PMIN) / (PMAX - PMIN) * (TL - 2 * M - 68);
+{
+  const bande = (TL - 2 * M) / 12, cy = TH / 2, t = `fill="none" stroke="var(--craie)" stroke-width="2"`;
+  const cage = (x, s) => `<rect x="${s > 0 ? x : x - 150}" y="${cy - 150}" width="150" height="300" ${t}/><rect x="${s > 0 ? x : x - 52}" y="${cy - 68}" width="52" height="136" ${t}/><circle cx="${x + s * 102}" cy="${cy}" r="3" fill="var(--craie)"/><path d="M${x + s * 150} ${cy - 60}A77 77 0 0 ${s > 0 ? 1 : 0} ${x + s * 150} ${cy + 60}" ${t}/>`;
+  const coin = (x, y, sx, sy) => `<path d="M${x + 14 * sx} ${y}A14 14 0 0 ${sx * sy > 0 ? 1 : 0} ${x} ${y + 14 * sy}" ${t}/>`;
+  $("terrain").innerHTML = `<svg viewBox="0 0 ${TL} ${TH}" role="group" aria-label="Clubs placés sur un terrain selon leurs points prévus, de la relégation à gauche au titre à droite">
+  ${[...Array(12)].map((_, i) => `<rect x="${M + i * bande}" y="${M}" width="${bande + .5}" height="${TH - 2 * M}" fill="var(--herbe${i % 2 + 1})"/>`).join("")}
+  <rect x="${M}" y="${M}" width="${TL - 2 * M}" height="${TH - 2 * M}" ${t}/><line x1="${TL / 2}" x2="${TL / 2}" y1="${M}" y2="${TH - M}" ${t}/><circle cx="${TL / 2}" cy="${cy}" r="77" ${t}/><circle cx="${TL / 2}" cy="${cy}" r="3" fill="var(--craie)"/>
+  ${cage(M, 1)}${cage(TL - M, -1)}${coin(M, M, 1, 1)}${coin(TL - M, M, -1, 1)}${coin(M, TH - M, 1, -1)}${coin(TL - M, TH - M, -1, -1)}
+  ${[30, 40, 50, 60, 70, 80].map(p => `<text x="${xPts(p)}" y="${TH - M - 12}" text-anchor="middle" style="fill:#fff;font:500 16px var(--titre)">${p}${p === 80 ? " points" : ""}</text>`).join("")}
+  <text x="${M + 20}" y="${M + 32}" style="fill:#fff;font:600 24px var(--titre)">Relégation</text><text x="${TL - M - 20}" y="${M + 32}" text-anchor="end" style="fill:#fff;font:600 24px var(--titre)">Titre</text>
+  ${D.equipes.map((e, i) => { const [code, fond, bord, texte] = couleur(e.equipe); return `<g class="pion" data-i="${i}" tabindex="0" role="button"><circle class="halo" r="33" fill="none" stroke="#fff" stroke-width="2"/><circle r="27" cy="3" fill="rgba(0,0,0,.28)"/><circle r="25" fill="${fond}" stroke="${bord}" stroke-width="5"/><text text-anchor="middle" y="6" style="fill:${texte};font:600 18px var(--titre)">${code}</text></g>`; }).join("")}</svg>`;
+}
+function placer(liste) {
+  const poses = [], cy = TH / 2;
+  liste.map((e, i) => [xPts(e.points_prevus), i]).sort((a, b) => b[0] - a[0]).forEach(([x, i]) => {
+    // Première hauteur libre, en s'éloignant du centre alternativement vers le haut et le bas.
+    let y = cy;
+    for (let k = 0; k < 60; k++) {
+      y = cy + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 12;
+      if (Math.abs(y - cy) < 185 && poses.every(q => Math.hypot(q[0] - x, q[1] - y) > 63)) break;
+    }
+    poses.push([x, y]);
+    const g = $("terrain").querySelector(`[data-i="${i}"]`), e = liste[i];
+    g.style.transform = `translate(${x}px,${y}px)`;
+    g.dataset.info = `${e.equipe} : ${nb(e.points_prevus)} points prévus, titre ${pct(e.titre)}, top 4 ${pct(e.top4)}, relégation ${pct(e.relegation)}`;
+    g.setAttribute("aria-label", g.dataset.info);
+  });
+}
+
+// ---- Classement ----
+function classement(liste) {
+  liste = [...liste].sort((a, b) => b.points_prevus - a.points_prevus);
+  const sep = r => r === 5 || r === 16 || r === 17 ? " sep" : "";
+  $("classement").innerHTML = `<thead><tr><th class="g">Club</th><th>Points</th><th>Forme</th><th>Points prévus</th><th>Titre</th><th>Top 4</th><th>Barrage</th><th>Relégation</th>${liste.map((_, i) => `<th class="r${sep(i + 1)}">${i + 1}</th>`).join("")}</tr></thead><tbody>` +
+    liste.map(e => `<tr><td class="g"><span class="rang">${e.rang}</span><button class="nom" data-club="${e.equipe}">${e.equipe}</button></td><td>${e.points}</td><td><span class="forme" aria-label="${e.forme}">${[...e.forme].map(f => `<i class="${f}">${f}</i>`).join("")}</span></td><td>${nb(e.points_prevus)} <span class="doux">(${nb(e.points_bas)} à ${nb(e.points_haut)})</span></td><td>${pct(e.titre)}</td><td>${pct(e.top4)}</td><td>${pct(e.barrage)}</td><td>${pct(e.relegation)}</td>` +
+      e.rangs.map((p, r) => `<td class="r${sep(r + 1)}" data-info="${e.equipe}, ${rangFr(r + 1)} : ${pct(p)}"><span style="background:rgba(var(--rampe),${p < .005 ? 0 : Math.min(1, .07 + 1.7 * p).toFixed(2)})"></span></td>`).join("") + "</tr>").join("") + "</tbody>";
+}
+
+// ---- Et si ? ----
+const prochaine = D.reste[0].journee;
+$("titreJournee").textContent = `Et si ? La ${prochaine}e journée`;
+$("matchs").innerHTML = D.reste.map((m, j) => m.journee !== prochaine ? "" :
+  `<div class="match"><span>${m.domicile}</span><div class="barre" data-j="${j}">` +
+  [["d", m.p_dom, `Victoire de ${m.domicile}`], ["n", m.p_nul, `Nul entre ${m.domicile} et ${m.exterieur}`], ["e", m.p_ext, `Victoire de ${m.exterieur}`]].map(([c, p, t], k) =>
+    `<button class="${c}" data-k="${k}" style="flex:${p} 1 0" aria-pressed="false" aria-label="${t}, ${pct(p)}" data-info="${t} : ${pct(p)}">${p > .11 ? nb(p * 100) + " %" : ""}</button>`).join("") +
+  `</div><span>${m.exterieur}</span></div>`).join("");
+$("matchs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const j = b.parentNode.dataset.j, k = +b.dataset.k;
+  if (choix[j] === k) delete choix[j]; else choix[j] = k;
+  maj();
+});
+$("raz").onclick = () => { Object.keys(choix).forEach(k => delete choix[k]); maj(); };
+
+function maj() {
+  const n = Object.keys(choix).length, liste = n ? simuler() : D.equipes;
+  document.querySelectorAll(".barre").forEach(b => {
+    const c = choix[b.dataset.j];
+    b.classList.toggle("fixe", c !== undefined);
+    [...b.children].forEach((x, i) => x.setAttribute("aria-pressed", c === i));
+  });
+  $("raz").hidden = !n;
+  // Les plus gros changements, au-dessus du bruit de la simulation (environ 1 point).
+  const mots = {titre: "titre", top4: "top 4", barrage: "barrage", relegation: "relégation"};
+  const ecarts = n ? liste.flatMap((e, i) => Object.keys(mots).map(m => [e.equipe, m, D.equipes[i][m], e[m]]))
+    .filter(x => Math.abs(x[3] - x[2]) >= .02).sort((a, b) => Math.abs(b[3] - b[2]) - Math.abs(a[3] - a[2])).slice(0, 6) : [];
+  $("effetTitre").textContent = n ? `${n} résultat${n > 1 ? "s" : ""} imposé${n > 1 ? "s" : ""}` : "Ce que ça change";
+  $("effetTexte").textContent = !n ? "Choisis un résultat à gauche pour voir quels clubs en profitent." : ecarts.length ? `Les plus grands changements sur ${nb(N_NAV)} saisons rejouées.` : "Aucun changement de plus de 2 points de pourcentage.";
+  $("effet").innerHTML = ecarts.map(([e, m, a, b]) => `<li><span>${e}, ${mots[m]}</span><span class="doux">${pct(a)}</span><b>${b > a ? "↑" : "↓"} ${pct(b)}</b></li>`).join("");
+  placer(liste); classement(liste);
+}
+
+// ---- Un club à la loupe ----
+let club = D.equipes[1].equipe, mesure = 1;
+const JOUEES = D.evolution[club][0].length;
+$("choixClub").innerHTML = D.equipes.map(e => `<button data-club="${e.equipe}">${maillot(e.equipe)}${e.equipe}</button>`).join("");
+function voirClub(nom, defiler) {
+  club = nom;
+  const e = D.equipes[IDX[nom]];
+  document.querySelectorAll("#choixClub button").forEach(b => b.setAttribute("aria-pressed", b.dataset.club === nom));
+  document.querySelectorAll(".pion").forEach(g => g.classList.toggle("choisi", +g.dataset.i === IDX[nom]));
+  const classe = (c, sens) => rangFr([...D.equipes].sort((a, b) => sens * (a[c] - b[c])).findIndex(x => x.equipe === nom) + 1);
+  $("titreFiche").textContent = nom;
+  $("sousFiche").textContent = `${rangFr(e.rang)} avec ${e.points} points${D.penalites[nom] ? ` (après ${D.penalites[nom]} point retiré)` : ""}, ${e.gagnes} victoires, ${e.nuls} nuls, ${e.perdus} défaites.`;
+  $("faits").innerHTML = [["Points prévus", nb(e.points_prevus)], ["Place la plus probable", rangFr(e.rangs.indexOf(Math.max(...e.rangs)) + 1)], ["Attaque", classe("attaque", -1)], ["Défense", classe("defense", 1)]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  $("prochains").innerHTML = "<tbody>" + D.reste.filter(m => m.domicile === nom || m.exterieur === nom).slice(0, 5).map(m => {
+    const dom = m.domicile === nom;
+    return `<tr><td class="g">${dom ? m.exterieur : m.domicile} <span class="doux">${dom ? "domicile" : "extérieur"}</span></td><td>${pct(dom ? m.p_dom : m.p_ext)}</td></tr>`;
+  }).join("") + `</tbody><caption class="doux" style="caption-side:bottom;text-align:left;padding-top:8px">Probabilité de victoire de ${nom}</caption>`;
+  // Points cumulés
+  {
+    const [bas, mil, haut] = D.trajectoires[nom], L = 660, H = 340, g = 36, h = H - 28, nJ = mil.length;
+    const maxi = Math.max(60, Math.ceil(haut.at(-1) / 10) * 10), x = j => g + (j - 1) / (nJ - 1) * (L - g - 44), y = p => h - Math.max(0, p) / maxi * (h - 12);
+    const pts = (l, a, b) => l.slice(a, b).map((p, i) => `${x(a + i + 1)},${y(p)}`).join(" "), J = JOUEES;
+    $("titreFan").textContent = `Le chemin de ${nom} jusqu'en mai`;
+    $("fan").innerHTML = `<svg viewBox="0 0 ${L} ${H}" role="img" aria-label="${nom} : ${mil[J - 1]} points après ${J} journées, entre ${nb(bas.at(-1))} et ${nb(haut.at(-1))} en fin de saison">` +
+      [...Array(maxi / 20 + 1 | 0)].map((_, i) => `<line x1="${g}" x2="${x(nJ)}" y1="${y(i * 20)}" y2="${y(i * 20)}" stroke="var(--trait)"/><text x="${g - 8}" y="${y(i * 20) + 4}" text-anchor="end">${i * 20}</text>`).join("") +
+      [1, 10, 20, 34].map(j => `<text x="${x(j)}" y="${H - 6}" text-anchor="middle">J${j}</text>`).join("") +
+      `<polygon points="${pts(haut, J - 1)} ${pts(bas, J - 1).split(" ").reverse().join(" ")}" fill="var(--vert)" opacity=".16"/>
+      <polyline points="${pts(mil, J - 1)}" fill="none" stroke="var(--vert)" stroke-width="2" stroke-dasharray="5 5"/><polyline points="${pts(mil, 0, J)}" fill="none" stroke="var(--vert)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${x(J)}" cy="${y(mil[J - 1])}" r="6" fill="var(--vert)" stroke="var(--carte)" stroke-width="2"/><text class="fort" x="${x(J)}" y="${y(mil[J - 1]) - 14}" text-anchor="middle">${mil[J - 1]}</text>` +
+      [[haut, -4], [mil, 4], [bas, 12]].map(([l, d]) => `<text class="fort" x="${x(nJ) + 8}" y="${y(l.at(-1)) + d}">${nb(l.at(-1))}</text>`).join("") +
+      mil.map((p, i) => `<rect x="${x(i + 1) - 9}" y="0" width="18" height="${h}" fill="transparent" data-info="Journée ${i + 1} : ${i < J ? p + " points" : `entre ${nb(bas[i])} et ${nb(haut[i])} points`}"/>`).join("") + "</svg>";
+  }
+  evolution();
+  if (defiler) $("club").scrollIntoView();
+}
+function evolution() {
+  const L = 1100, H = 300, g = 48, h = H - 28, serie = D.evolution[club][mesure], tout = Object.values(D.evolution).map(s => s[mesure]).flat();
+  const maxi = Math.max(.2, Math.ceil(Math.max(...tout) * 5) / 5), x = j => g + (j - 1) / (JOUEES - 1) * (L - g - 60), y = p => h - p / maxi * (h - 12);
+  const l = s => s.map((p, i) => `${x(i + 1)},${y(p)}`).join(" ");
+  $("titreEvo").textContent = `${club} : ses chances ${["de titre", "de top 4", "de relégation directe"][mesure]} au fil des journées`.replace("ses chances de relégation", "son risque de relégation");
+  document.querySelectorAll("#onglets button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.m === mesure));
+  $("evo").innerHTML = `<div class="defile"><svg viewBox="0 0 ${L} ${H}" style="min-width:560px" role="img" aria-label="${club} : ${pct(serie[0])} après la première journée, ${pct(serie.at(-1))} après la ${JOUEES}e">` +
+    [0, .25, .5, .75, 1].map(f => f * maxi).map(p => `<line x1="${g}" x2="${x(JOUEES)}" y1="${y(p)}" y2="${y(p)}" stroke="var(--trait)"/><text x="${g - 8}" y="${y(p) + 4}" text-anchor="end">${nb(p * 100)} %</text>`).join("") +
+    Object.entries(D.evolution).filter(([e]) => e !== club).map(([, s]) => `<polyline points="${l(s[mesure])}" fill="none" stroke="var(--gris)" stroke-width="1.5" opacity=".55"/>`).join("") +
+    `<polyline points="${l(serie)}" fill="none" stroke="var(--vert)" stroke-width="3" stroke-linejoin="round"/><circle cx="${x(JOUEES)}" cy="${y(serie.at(-1))}" r="6" fill="var(--vert)" stroke="var(--carte)" stroke-width="2"/><text class="fort" x="${x(JOUEES) + 12}" y="${y(serie.at(-1)) + 4}">${pct(serie.at(-1))}</text>` +
+    serie.map((p, i) => `<text x="${x(i + 1)}" y="${H - 6}" text-anchor="middle">J${i + 1}</text><rect x="${x(i + 1) - 36}" y="0" width="72" height="${h}" fill="transparent" data-info="${club}, après la journée ${i + 1} : ${pct(p)}"/>`).join("") + "</svg></div>";
+}
+$("onglets").onclick = e => { const b = e.target.closest("button"); if (b) { mesure = +b.dataset.m; evolution(); } };
+$("choixClub").onclick = e => { const b = e.target.closest("button"); if (b) voirClub(b.dataset.club); };
+$("classement").onclick = e => { const b = e.target.closest(".nom"); if (b) voirClub(b.dataset.club, true); };
+const surPion = e => { const g = e.target.closest(".pion"); if (g) voirClub(D.equipes[g.dataset.i].equipe, true); };
+$("terrain").onclick = surPion;
+$("terrain").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); surPion(e); } };
+
+// ---- Duel ----
+const options = [...D.equipes].map(e => e.equipe).sort((a, b) => a.localeCompare(b)).map(e => `<option>${e}</option>`).join("");
+$("duelD").innerHTML = $("duelE").innerHTML = options;
+$("duelD").value = "Marseille"; $("duelE").value = "Paris SG";
+function duel() {
+  const a = $("duelD").value, b = $("duelE").value;
+  if (a === b) { $("duelTexte").innerHTML = "<h3>Choisis deux clubs différents</h3>"; $("duelGrille").innerHTML = ""; return; }
+  const la = D.duels.dom[IDX[a]][IDX[b]], lb = D.duels.ext[IDX[a]][IDX[b]];
+  const loi = l => { const t = [Math.exp(-l)]; for (let k = 1; k <= 10; k++) t.push(t[k - 1] * l / k); const s = t.reduce((x, y) => x + y); return t.map(v => v / s); };
+  const pa = loi(la), pb = loi(lb), issue = [0, 0, 0]; let top = [0, 0, 0];
+  pa.forEach((x, i) => pb.forEach((y, j) => { issue[i > j ? 0 : i === j ? 1 : 2] += x * y; if (x * y > top[0]) top = [x * y, i, j]; }));
+  const joue = D.joues.find(m => m[1] === a && m[2] === b);
+  $("duelTexte").innerHTML = `<p class="doux" style="margin:0">Score le plus probable (${pct(top[0])})</p><div class="score">${top[1]} - ${top[2]}</div>
+    <p style="margin:8px 0 24px">${a} marquerait ${nb(la, 1)} but${la >= 2 ? "s" : ""} en moyenne, ${b} ${nb(lb, 1)}.</p>
+    <div class="barre">${["d", "n", "e"].map((c, k) => `<span class="${c}" style="flex:${issue[k]} 1 0;height:32px;border-radius:4px"></span>`).join("")}</div>
+    <table style="margin-top:12px"><tbody>${[[`Victoire de ${a}`, "d"], ["Nul", "n"], [`Victoire de ${b}`, "e"]].map(([t, c], k) => `<tr><td class="g"><i class="${c}" style="display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px"></i>${t}</td><td>${pct(issue[k])}</td></tr>`).join("")}</tbody></table>
+    ${joue ? `<p class="doux" style="margin:16px 0 0">Déjà joué cette saison, journée ${joue[0]} : ${a} ${joue[3]} - ${joue[4]} ${b}. Le modèle connaît ce résultat.</p>` : ""}`;
+  const m = 6;
+  $("duelGrille").innerHTML = `<thead><tr><th class="g">${couleur(a)[0]} / ${couleur(b)[0]}</th>${[...Array(m)].map((_, j) => `<th>${j}</th>`).join("")}</tr></thead><tbody>` +
+    [...Array(m)].map((_, i) => `<tr><th>${i}</th>${[...Array(m)].map((_, j) => { const p = pa[i] * pb[j], o = Math.min(1, .05 + p / top[0] * .95); return `<td data-info="${a} ${i} - ${j} ${b} : ${nb(p * 100, 1)} %"><span style="background:rgba(var(--rampe),${o.toFixed(2)});color:${o > .62 ? "var(--sur)" : "var(--encre)"}">${p >= .005 ? nb(p * 100) : ""}</span></td>`; }).join("")}</tr>`).join("") + `</tbody><caption class="doux" style="caption-side:bottom;text-align:left;padding-top:8px">En %. Lignes : buts de ${a}. Colonnes : buts de ${b}.</caption>`;
+}
+$("duelD").onchange = $("duelE").onchange = duel;
+$("inverser").onclick = () => { [$("duelD").value, $("duelE").value] = [$("duelE").value, $("duelD").value]; duel(); };
+
+// ---- Textes ----
+const v = D.validation, trie = c => [...D.equipes].sort((a, b) => b[c] - a[c]), champion = trie("titre")[0], bas = trie("relegation");
+const course = trie("top4").filter(e => e.top4 > .2 && e.top4 < .95);
+$("intro").textContent = `J'ai appris un modèle sur ${nb(D.nb_matchs)} matchs joués depuis 2014, puis simulé ${nb(D.simulations)} fois la fin de saison. Résultats pris en compte jusqu'au ${jour(D.maj)}.`;
+$("constats").innerHTML = [[pct(champion.titre), `de chances de titre pour ${champion.equipe}`], [`${course.length} clubs`, "ont entre 20 et 95 % de chances de finir dans le top 4"], [`${bas[0].equipe}, ${bas[1].equipe}`, `les plus menacés, avec ${pct(bas[0].relegation)} et ${pct(bas[1].relegation)} de risque de relégation directe`]].map(([a, b]) => `<div><b>${a}</b><span class="doux">${b}</span></div>`).join("");
+$("demivie").textContent = v.demi_vie; $("nsim").textContent = nb(D.simulations);
+$("fiabilite").textContent = `Je l'ai testé sur ${nb(v.n_test)} matchs de 2023 à 2026, qui n'ont pas servi à le régler. Il trouve le bon résultat (victoire, nul ou défaite) dans ${nb(v.exactitude_modele * 100)} % des cas, contre ${nb(v.exactitude_repere * 100)} % si on mise toujours sur l'équipe à domicile.`;
+$("texteComp").textContent = "Erreur moyenne (log-loss) sur les mêmes matchs : plus c'est bas, mieux c'est. L'Elo seul fait jeu égal, mais il ne prédit pas de score. J'ai donc gardé Poisson + Elo.";
+$("comparaison").innerHTML = `<thead><tr><th class="g">Méthode</th><th>Erreur</th><th>Bon résultat</th></tr></thead><tbody>` + D.comparaison.map(c => `<tr${c.nom === "Poisson + Elo" ? ' style="font-weight:600"' : ""}><td class="g">${c.nom}</td><td>${nb(c.perte, 3)}</td><td>${nb(c.exactitude * 100)} %</td></tr>`).join("") + "</tbody>";
+$("retro").innerHTML = "<tbody>" + v.retrospective.filter(r => r.rang_final === 1 || r.rang_final >= 17).sort((a, b) => a.saison - b.saison || a.rang_final - b.rang_final)
+  .map(r => `<tr><td class="g">${saison(r.saison)}</td><td class="g">${r.equipe}, ${r.rang_final === 1 ? "champion" : "relégué"}</td><td>${pct(r.rang_final === 1 ? r.titre : r.releg)}</td></tr>`).join("") + "</tbody>";
+{
+  const L = 480, H = 440, g = 40, h = H - 44, x = p => g + p * (L - g - 8), y = p => h - p * (h - 10), t = [0, .25, .5, .75, 1];
+  $("calibration").innerHTML = `<svg viewBox="0 0 ${L} ${H}" role="img" aria-label="Probabilité annoncée et fréquence observée par tranche">` +
+    t.map(p => `<line x1="${g}" x2="${x(1)}" y1="${y(p)}" y2="${y(p)}" stroke="var(--trait)"/><text x="${g - 8}" y="${y(p) + 4}" text-anchor="end">${p * 100}</text><text x="${x(p)}" y="${h + 18}" text-anchor="middle">${p * 100}</text>`).join("") +
+    `<line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="var(--axe)" stroke-width="1.5" stroke-dasharray="6 4"/>` +
+    v.calibration.map(c => `<g data-info="Annoncé ${pct(c.annonce)}, observé ${pct(c.observe)} (${nb(c.n)} prévisions)"><circle cx="${x(c.annonce)}" cy="${y(c.observe)}" r="16" fill="transparent"/><circle cx="${x(c.annonce)}" cy="${y(c.observe)}" r="7" fill="var(--vert)" stroke="var(--carte)" stroke-width="2"/></g>`).join("") +
+    `<text x="${x(1)}" y="${H - 4}" text-anchor="end">Annoncé (%)</text><text x="${g + 8}" y="${y(1) + 16}">Observé (%)</text></svg>`;
+}
+{
+  const d = D.domicile, L = 1100, H = 300, g = 48, h = H - 28, x = i => g + 16 + i * (L - g - 110) / (d.length - 1), y = p => h - (p - 20) / 30 * (h - 16);
+  const huis = d.findIndex(s => s.saison === 2020), fin = d.length - 1;
+  const ligne = (c, col, nom) => `<polyline fill="none" stroke="var(${col})" stroke-width="2.5" stroke-linejoin="round" points="${d.map((s, i) => x(i) + "," + y(s[c])).join(" ")}"/><circle cx="${x(fin)}" cy="${y(d[fin][c])}" r="5" fill="var(${col})"/><text class="fort" x="${x(fin) + 12}" y="${y(d[fin][c]) + 4}">${nom}</text>`;
+  $("domicile").innerHTML = `<svg viewBox="0 0 ${L} ${H}" style="min-width:680px" role="img" aria-label="Part des victoires à domicile et à l'extérieur par saison">` +
+    [20, 30, 40, 50].map(p => `<line x1="${g}" x2="${x(fin)}" y1="${y(p)}" y2="${y(p)}" stroke="var(--trait)"/><text x="${g - 8}" y="${y(p) + 4}" text-anchor="end">${p} %</text>`).join("") +
+    `<rect x="${x(huis) - 32}" y="8" width="64" height="${h - 8}" rx="4" fill="var(--leve)"/><text x="${x(huis)}" y="28" text-anchor="middle" class="fort">Huis clos</text>` +
+    ligne("victoires_dom", "--vert", "Domicile") + ligne("victoires_ext", "--bleu", "Extérieur") +
+    d.map((s, i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${saison(s.saison).slice(2)}</text><rect x="${x(i) - 36}" y="0" width="72" height="${h}" fill="transparent" data-info="${saison(s.saison)} : ${nb(s.victoires_dom, 1)} % à domicile, ${nb(s.nuls, 1)} % de nuls, ${nb(s.victoires_ext, 1)} % à l'extérieur (${s.matchs} matchs)"/>`).join("") + "</svg>";
+  const c = d[huis], moy = l => l.reduce((t, s) => t + s.victoires_dom * s.matchs, 0) / l.reduce((t, s) => t + s.matchs, 0);
+  $("texteDomicile").textContent = `En 2020-21, presque toute la saison s'est jouée sans public : ${nb(c.victoires_dom, 1)} % de victoires à domicile et ${nb(c.victoires_ext, 1)} % à l'extérieur. Avant, l'équipe à domicile gagnait ${nb(moy(d.slice(0, huis)), 1)} % du temps, et depuis ${nb(moy(d.slice(huis + 1)), 1)} %. La coïncidence suggère un effet du public, mais une seule saison ne suffit pas à le prouver.`;
+  $("tableDomicile").innerHTML = `<thead><tr><th class="g">Saison</th><th>Matchs</th><th>Domicile</th><th>Nuls</th><th>Extérieur</th><th>Buts par match</th></tr></thead><tbody>` + d.map(s => `<tr><td class="g">${saison(s.saison)}</td><td>${s.matchs}</td><td>${nb(s.victoires_dom, 1)} %</td><td>${nb(s.nuls, 1)} %</td><td>${nb(s.victoires_ext, 1)} %</td><td>${nb(s.buts_par_match, 2)}</td></tr>`).join("") + "</tbody>";
+}
+maj(); voirClub(club); duel();
+</script>
+</body>
+</html>
